@@ -46,7 +46,8 @@ async function registerUser(req,res){
     const token=jwt.sign({
         id:user._id,
         role:user.role,
-    },process.env.SECRET_KEY)//token created by unique and secret key ,role can also be used
+    },process.env.SECRET_KEY)
+    //token created by unique and secret key ,role can also be used
     
 
     res.cookie("token",token)//token is stored in cookie as response
@@ -106,5 +107,12 @@ async function loginUser(req,res){
 }
 
 
+//function to log out user
+async function logout(req,res){
+    res.clearCookie("token")
+    res.status(200).json({message:"User log out successfully"})
+}
+
+
 //now we will export our registre User and loginUser as an object so other fils can access it
-module.exports={registerUser,loginUser}
+module.exports={registerUser,loginUser,logout}
